@@ -7,13 +7,8 @@ use App\Http\Controllers\RecordController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
-<<<<<<< HEAD
-Route::get('/login', [AuthController::class,'show'])->name('login')->middleware('guest');
-Route::post('/login', [AuthController::class,'login'])->middleware('throttle:5,1');
-=======
 Route::get('/login', [AuthController::class, 'show'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
->>>>>>> d3b00809f95c58bf08e25d161f108fccb0751ee6
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
