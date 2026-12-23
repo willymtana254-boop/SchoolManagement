@@ -1,9 +1,10 @@
 <?php
-namespace App\Model;
+
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Mark extends Model
 {
-    protected $fillable = ['subject','exam','score'];
+    protected $fillable = ['subject', 'exam', 'score'];
 }
