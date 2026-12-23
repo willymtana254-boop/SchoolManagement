@@ -4,8 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
-
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('school_classes', function (Blueprint $t) {
@@ -15,16 +15,16 @@ return new class extends Migration {
             $t->timestamps();
         });
 
-        Schema::create('students', function(Blueprint $t){
+        Schema::create('students', function (Blueprint $t) {
             $t->id();
             $t->string('admission_no')->unique();
             $t->string('name');
-            $t->foreignId('school_class_id')->constrained()->restrictODelete();
-            $t->string('guardian_phone',15);
+            $t->foreignId('school_class_id')->constrained()->restrictOnDelete();
+            $t->string('guardian_phone', 15);
             $t->timestamps();
         });
 
-        Schema::create('payments', function(Blueprint $t){
+        Schema::create('payments', function (Blueprint $t) {
             $t->id();
             $t->foreignId('student_id')->constrained()->restrictOnDelete();
             $t->unsignedInteger('amount');
@@ -32,14 +32,14 @@ return new class extends Migration {
             $t->timestamps();
         });
 
-        Schema::create('marks', function (Blueprint $t){
+        Schema::create('marks', function (Blueprint $t) {
             $t->id();
             $t->foreignId('student_id')->constrained()->cascadeOnDelete();
             $t->string('subject');
             $t->string('exam');
             $t->unsignedTinyInteger('score');
             $t->timestamps();
-            $t->unique(['student_id', 'subject','exam']);
+            $t->unique(['student_id', 'subject', 'exam']);
         });
     }
 
@@ -49,5 +49,5 @@ return new class extends Migration {
         Schema::dropIfExists('payments');
         Schema::dropIfExists('students');
         Schema::dropIfExists('school_classes');
-    } 
+    }
 };
