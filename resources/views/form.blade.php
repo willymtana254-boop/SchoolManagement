@@ -31,6 +31,7 @@
         <div class="field-group">
           <label for="guardian_phone">Guardian phone</label>
           <input class="field" id="guardian_phone" name="guardian_phone" value="{{ old('guardian_phone',$student->guardian_phone) }}" placeholder="0712 345 678" required>
+          <label>ID photo (max 2MB) <input type="file" name="photo" accept="image/*"></label>
         </div>
         <div class="field-group">
           <label for="gender">Gender</label>

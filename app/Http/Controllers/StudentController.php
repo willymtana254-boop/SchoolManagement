@@ -52,13 +52,20 @@ class StudentController extends Controller
 
     private function rules(Request $request, ?Student $student = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'admission_no' => ['required', 'max:30', Rule::unique('students')->ignore($student)],
             'name' => 'required|max:100',
             'school_class_id' => 'required|exists:school_classes,id',
             'guardian_phone' => ['required', 'regex:/^(?:\+?254|0)[17]\d{8}$/'],
             'gender' => ['nullable', 'in:male,female'],
+            'photo'  => 'nullable|image|max:2048',
         ]);
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('photos', 'local');
+        }
+
+        return $data;
     }
 
     public function show(Student $student)

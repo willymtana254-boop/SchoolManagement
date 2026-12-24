@@ -1,6 +1,9 @@
 @extends('layout')
 @section('title', $student->name . ' - School Manager')
 @section('content')
+@if($student->photo)
+  <img src="{{ url($student->photo) }}" alt="ID photo" style="width:120px;height:150px;object-fit:cover;border-radius:8px">
+@endif
 <div class="page-heading">
   <div class="profile-card">
     <div class="profile-avatar">{{ strtoupper(substr($student->name, 0, 1)) }}</div>

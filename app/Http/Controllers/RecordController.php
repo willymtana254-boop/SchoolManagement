@@ -27,6 +27,14 @@ class RecordController extends Controller
             'event_date' => ['Event date', 'date', 'required|date'],
         ]],
     ];
+    
+    public function photo(Request $request,Teacher $teacher)
+    {
+        $request->validate(['photo' => 'required|image|max:2048']);
+        $teacher->update(['photo' => $request->file('photo')->store('photos','local')]);
+
+        return back()->with('ok','Photo saved.');
+    }
 
     public function index(Request $request)
     {
@@ -39,8 +47,17 @@ class RecordController extends Controller
     public function store(Request $request)
     {
         [$model, $fields] = self::TYPES[$request->segment(1)];
-        $model::create($request->validate(array_map(fn ($f) => $f[2], $fields)));
-
+        $rules = array_map(fn ($f) => $f[2], $fields);
+        if ($model === Teacher::class) {
+            $rules['photo'] = 'nullable|image|max:2048';
+        }
+        
+        $data = $request->validate($rules);
+        if(isset($data['photo'])) {
+            $data['photo'] = $data['photo']->store('photos','local');
+        }
+        $model::create($data);
+       
         return back()->with('ok', 'Saved.');
     }
 }
