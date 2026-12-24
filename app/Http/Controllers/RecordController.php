@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Event;
-use App\Models\Expense;
-use App\Models\Notice;
-use App\Models\Teacher;
+use App\Models\{Event, Expense, Notice, Teacher};
 use Illuminate\Http\Request;
 
+// One controller for the four simple "add and list" pages.
 class RecordController extends Controller
 {
     private const TYPES = [
@@ -40,9 +38,9 @@ class RecordController extends Controller
 
     public function store(Request $request)
     {
-        [$model,$fields] = self::TYPES[$request->segment(1)];
+        [$model, $fields] = self::TYPES[$request->segment(1)];
         $model::create($request->validate(array_map(fn ($f) => $f[2], $fields)));
 
-        return back()->with('ok', 'Saved');
+        return back()->with('ok', 'Saved.');
     }
 }

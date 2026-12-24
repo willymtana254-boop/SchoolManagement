@@ -1,69 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17203a">
-  <title>@yield('title', 'School Manager')</title>
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Management</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 "Segoe UI",system-ui,sans-serif; background:#f0f1f3; color:#14213d; }
+  a { color:#0b4a8f; }
+  aside { position:fixed; top:0; bottom:0; left:0; width:230px; background:#042954; overflow-y:auto; }
+  .brand { background:#ffa901; color:#fff; font-size:1.2rem; font-weight:700; padding:16px 20px; }
+  aside a { display:block; padding:12px 20px; color:#c5d0e0; text-decoration:none; border-bottom:1px solid #ffffff12; }
+  aside a:hover, aside a.active { background:#0a3a70; color:#ffa901; }
+  .page { margin-left:230px; }
+  header { display:flex; justify-content:flex-end; align-items:center; gap:16px; background:#fff; padding:10px 24px; }
+  header form { margin:0; padding:0; }
+  main { padding:24px; }
+  .guest .page { margin:8vh auto 0; max-width:400px; }
+  h1 { margin:0 0 16px; font-size:1.5rem; }
+  h2 { margin:0 0 8px; font-size:1.1rem; }
+  form { display:flex; flex-wrap:wrap; gap:10px; background:#fff; padding:16px; margin-bottom:16px; border-radius:8px; }
+  input, select { flex:1 1 180px; min-width:0; padding:10px 12px; font:inherit; border:1px solid #cfd6e0; border-radius:6px; }
+  button { background:#042954; color:#fff; border:0; border-radius:6px; padding:9px 18px; font:inherit; cursor:pointer; }
+  button:hover { background:#ffa901; }
+  table { width:100%; border-collapse:collapse; background:#fff; margin-bottom:16px; }
+  th, td { padding:12px 16px; text-align:left; border-bottom:1px solid #e8ebf0; }
+  .ok, .err { padding:10px 14px; border-radius:6px; }
+  .ok { background:#dcf3e6; color:#0b5039; }
+  .err { background:#fde5e5; color:#9b1c1c; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-bottom:20px; }
+  .grid.cards { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+  .card { background:#fff; border-radius:8px; padding:20px; }
+  .cards strong { display:block; font-size:1.6rem; }
+  .bars { display:flex; justify-content:space-around; text-align:center; }
+  .pair { display:flex; align-items:flex-end; gap:6px; height:180px; }
+  .pair i { width:28px; background:#417dfc; }
+  .pair i.o { background:#ffa901; }
+  .donut { width:180px; height:180px; margin:auto; border-radius:50%; -webkit-mask:radial-gradient(circle,#0000 55px,#000 56px); mask:radial-gradient(circle,#0000 55px,#000 56px); }
+  @media (max-width:700px) { aside { position:static; width:auto; } .page { margin-left:0; } }
+</style>
 </head>
-<body class="{{ auth()->check() ? 'app-shell' : 'guest-shell' }}">
+<body class="{{ auth()->check() ? '' : 'guest' }}">
 @auth
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="{{ route('dashboard') }}" aria-label="School Manager dashboard">
-      <span class="brand-mark">SM</span>
-      <span>School Manager</span>
-    </a>
-    <nav class="nav" aria-label="Primary navigation">
-      @foreach([
-        'dashboard' => ['Dashboard','M3 3h18v18H3z'],
-        'students.index' => ['Students','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'],
-        'teachers.index' => ['Teachers','M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
-        'classes.index' => ['Classes','M3 3h18v18H3zM3 9h18M9 21V9'],
-        'expenses.index' => ['Expenses','M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
-        'notices.index' => ['Notices','M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0'],
-        'events.index' => ['Events','M3 4h18v18H3zM16 2v4M8 2v4M3 10h18']
-      ] as $name => [$label, $icon])
-        @if(\Illuminate\Support\Facades\Route::has($name))
-          <a href="{{ route($name) }}" @class(['nav-link', 'active' => request()->routeIs($name)])>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
-            <span>{{ $label }}</span>
-          </a>
-        @endif
-      @endforeach
-    </nav>
-  </aside>
+<aside>
+  <div class="brand">School Manager</div>
+  @foreach(['dashboard' => 'Dashboard', 'students.index' => 'Students', 'teachers.index' => 'Teachers',
+            'classes.index' => 'Classes', 'expenses.index' => 'Expenses',
+            'notices.index' => 'Notices', 'events.index' => 'Events'] as $name => $label)
+    <a href="{{ route($name) }}" @class(['active' => request()->routeIs($name)])>{{ $label }}</a>
+  @endforeach
+</aside>
 @endauth
-
 <div class="page">
   @auth
-    <header class="topbar">
-      <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="topbar-user">
-        <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
-        <div>
-          <strong>{{ auth()->user()->name }}</strong>
-          <span>Administrator</span>
-        </div>
-        <form method="post" action="{{ route('logout') }}">
-          @csrf
-          <button class="icon-button" type="submit" title="Log out" aria-label="Log out">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 3h6v18h-6"/></svg>
-          </button>
-        </form>
-      </div>
-    </header>
+  <header>
+    <span>{{ auth()->user()->name }}</span>
+    <form method="post" action="{{ route('logout') }}">@csrf<button>Log out</button></form>
+  </header>
   @endauth
-
   <main>
-    @if(session('ok'))
-      <div class="alert alert-success" role="status">{{ session('ok') }}</div>
-    @endif
-    @foreach($errors->all() as $error)
-      <div class="alert alert-error" role="alert">{{ $error }}</div>
-    @endforeach
+    @if(session('ok'))<p class="ok">{{ session('ok') }}</p>@endif
+    @foreach($errors->all() as $error)<p class="err">{{ $error }}</p>@endforeach
     @yield('content')
   </main>
 </div>
