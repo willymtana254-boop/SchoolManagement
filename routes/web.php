@@ -6,6 +6,7 @@ use App\Http\Controllers\ClassworkController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\RecordController;
+use App\Http\Controllers\ResultController;
 use App\Http\Controllers\StudentController;
 use App\Http\Middleware\Role;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my-children', [PortalController::class, 'children'])->name('children')->middleware(Role::class.':parent');
 
     Route::middleware(Role::class.':admin,teacher')->group(function () {
+        Route::get('/results',[ResultController::class,'index'])->name('classwork');
         Route::get('/classwork', [ClassworkController::class, 'show'])->name('classwork');
         Route::post('/classwork/{class}/attendance', [ClassworkController::class, 'attendance'])->name('classwork.attendance');
         Route::post('/classwork/{class}/marks', [ClassworkController::class, 'marks'])->name('classwork.marks');
