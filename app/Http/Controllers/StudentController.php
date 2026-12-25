@@ -58,11 +58,11 @@ class StudentController extends Controller
             'school_class_id' => 'required|exists:school_classes,id',
             'guardian_phone' => ['required', 'regex:/^(?:\+?254|0)[17]\d{8}$/'],
             'gender' => ['nullable', 'in:male,female'],
-            'photo'  => 'nullable|image|max:2048',
+            'photo' => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('photos', 'local');
+            $data['photo'] = $request->file('photo')->store('photo', 'local');
         }
 
         return $data;
@@ -97,6 +97,6 @@ class StudentController extends Controller
             ['score' => $data['score']]
         );
 
-        return back()->with('ok','Mark saved.');
+        return back()->with('ok', 'Mark saved.');
     }
 }

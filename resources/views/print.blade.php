@@ -13,8 +13,8 @@
 <button onclick="window.print()">print</button>
 <div class="box">
     <h2>School Manager: {{ $card ? 'Student ID' : 'Report card' }}</h2>
-    @if($student->photo)<img src="{{ url($student->photo) }}" alt="">@endif
-    <p><b>{{ $student-> name }}</b><br>Adm no: {{ $student->admission_no }}<br>Class: {{ $student->schoolClass->name }}</p>
+    @if($student->photo)<img src="{{ route('photos.show', ['file' => basename($student->photo)]) }}" alt="{{ $student->name }} photo">@endif
+    <p><b>{{ $student->name }}</b><br>Adm no: {{ $student->admission_no }}<br>Class: {{ $student->schoolClass->name }}</p>
     @unless($card)
       @foreach($student->marks->groupBy('exam') as $exam=> $marks )
         <h3>{{ $exam }} (average {{ round($marks->avg('score'), 1) }})</h3>
