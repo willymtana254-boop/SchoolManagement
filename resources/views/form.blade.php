@@ -7,7 +7,7 @@
 <div class="card form-card">
   <div class="card-header"><h2>Student information</h2></div>
   <div class="card-body">
-    <form method="post" action="{{ $student->exists ? route('students.update',$student) : route('students.store') }}">
+    <form method="post" enctype="multipart/form-data" action="{{ $student->exists ? route('students.update',$student) : route('students.store') }}">
       @csrf
       @if($student->exists) @method('PUT') @endif
       <div class="form-grid">

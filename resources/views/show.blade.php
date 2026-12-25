@@ -2,15 +2,18 @@
 @section('title', $student->name . ' - School Manager')
 @section('content')
 @if($student->photo)
-  <img src="{{ url($student->photo) }}" alt="ID photo" style="width:120px;height:150px;object-fit:cover;border-radius:8px">
+  <img src="{{ route('photos.show', ['file' => basename($student->photo)]) }}" alt="Student photo" class="profile-photo">
 @endif
 <div class="page-heading">
   <div class="profile-card">
     <div class="profile-avatar">{{ strtoupper(substr($student->name, 0, 1)) }}</div>
     <div><h1>{{ $student->name }}</h1><div class="profile-meta">{{ $student->admission_no }} · {{ $student->schoolClass->name }} · {{ $student->guardian_phone }}</div></div>
   </div>
-  <a class="secondary-button" href="{{ route('students.edit',$student) }}">Edit profile</a>
-  <a href="{{ route('students.report',$student) }}">Report card<a> |  <a href ="{{ route('students.card',$student) }}">ID card </a>
+  <div class="profile-actions">
+    <a class="secondary-button" href="{{ route('students.edit',$student) }}">Edit profile</a>
+    <a class="secondary-button" href="{{ route('students.report',$student) }}">Report card</a>
+    <a class="secondary-button" href="{{ route('students.card',$student) }}">ID card</a>
+  </div>
 </div>
 
 <div class="detail-grid">

@@ -127,9 +127,19 @@ tbody tr:hover { background: #fbfcff; }
 .profile-avatar { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: #edf1ff; color: var(--blue); font-size: 22px; font-weight: 800; }
 .profile-card h1 { margin: 0 0 3px; }
 .profile-meta { color: var(--muted); }
+.profile-photo { width:120px; height:150px; object-fit:cover; border-radius:10px; border:3px solid #fff; box-shadow:0 8px 20px rgba(29,36,51,.12); }
+.profile-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .detail-grid > .card { min-width: 0; }
 .balance { font-size: 24px; color: var(--navy); }
+.table-card { margin-bottom:10px; }
+.child-link { display:flex; align-items:center; gap:12px; padding:16px 18px; }
+.child-link small { display:block; color:var(--muted); margin-top:3px; }
+.text-button { border:0; background:none; color:var(--blue); font-weight:700; margin-left:10px; }
+.check-list { display:flex; flex-direction:column; gap:8px; }
+.check-row { min-height:42px; display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+.check-row input { width:17px; height:17px; accent-color:var(--blue); }
+.score-field { height:36px; max-width:110px; }
 
 .alert { margin-bottom: 16px; border-radius: 8px; padding: 11px 14px; border: 1px solid transparent; }
 .alert-success { background: #eaf8f1; color: #287253; border-color: #ceeadd; }

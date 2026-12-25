@@ -13,7 +13,9 @@ class DatabaseSeeder extends Seeder
     {
 
         User::firstOrCreate(['email' => 'admin@school.test'], [
-            'name' => 'Admin', 'password' => Hash::make('ChangeMe123!'),
+            'name' => 'Admin',
+            'password' => Hash::make('ChangeMe123!'),
+            'role' => 'admin',
         ]);
         SchoolClass::firstOrCreate(['name' => 'Grade 7'], ['fee' => 30000]);
         SchoolClass::firstOrCreate(['name' => 'Grade 8'], ['fee' => 32000]);
