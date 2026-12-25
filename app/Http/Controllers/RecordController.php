@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\{Event, Expense, Notice, Teacher};
 use Illuminate\Http\Request;
 
-// One controller for the four simple "add and list" pages.
 class RecordController extends Controller
 {
     private const TYPES = [
@@ -27,37 +26,48 @@ class RecordController extends Controller
             'event_date' => ['Event date', 'date', 'required|date'],
         ]],
     ];
-    
-    public function photo(Request $request,Teacher $teacher)
-    {
-        $request->validate(['photo' => 'required|image|max:2048']);
-        $teacher->update(['photo' => $request->file('photo')->store('photos','local')]);
 
-        return back()->with('ok','Photo saved.');
+   public function type(Request $request): array
+   {
+    $type = $request->segment(1);
+    return [$type, ...self::TYPES[$type]];
+   }
+
+   public function  index(Request $request)
+   {
+    [$type,$model, $fields] = $this->type($request);
+    $archived = $request->boolean('archived');
+
+    return view('records',[
+      'type' => $type, 'fields'=> $fields, 'archived' => $archived,
+      'rows' => ($archived ? $model::onlyTrashed() : $model::query())->latest('id')->get(),
+      'edit' => $model::find($request->query('edit')),
+    ]);
+   }
+
+   public function save(Request $request, ?int $id = null)
+   {
+    [$type,$model,$fields] = $this->type($request);
+    $rules = array_map(fn ($f) => $f[2], $fields);
+    if ($type === 'teachers') {
+        $rules['photo'] = 'nullable|image|max:2048';
     }
-
-    public function index(Request $request)
-    {
-        $type = $request->segment(1);
-        [$model, $fields] = self::TYPES[$type];
-
-        return view('records', ['type' => $type, 'fields' => $fields, 'rows' => $model::latest('id')->get()]);
+    $data = $request->validate($rules);
+    if (isset($data['photo'])) {
+        $data['photo'] = $data['photo']->store('photos','local');
     }
+    $id ? $model::findOrFail($id)->update($data) : $model::create($data);
 
-    public function store(Request $request)
-    {
-        [$model, $fields] = self::TYPES[$request->segment(1)];
-        $rules = array_map(fn ($f) => $f[2], $fields);
-        if ($model === Teacher::class) {
-            $rules['photo'] = 'nullable|image|max:2048';
-        }
-        
-        $data = $request->validate($rules);
-        if(isset($data['photo'])) {
-            $data['photo'] = $data['photo']->store('photos','local');
-        }
-        $model::create($data);
-       
-        return back()->with('ok', 'Saved.');
-    }
+    return redirect("/$type")->with('ok', 'Saved.');
+   }
+
+   public function toggle(Request $request, int $id)
+   {
+      [, $model] = $this->type($request);
+      $row = $model::withTrashed()->findOrFail($id);
+      $row->trashed() ? $row->restore() : $row->delete();
+
+      return back()->with('ok','Updated.');
+   }
+
 }

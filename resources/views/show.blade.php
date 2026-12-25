@@ -10,6 +10,7 @@
     <div><h1>{{ $student->name }}</h1><div class="profile-meta">{{ $student->admission_no }} · {{ $student->schoolClass->name }} · {{ $student->guardian_phone }}</div></div>
   </div>
   <a class="secondary-button" href="{{ route('students.edit',$student) }}">Edit profile</a>
+  <a href="{{ route('students.report',$student) }}">Report card<a> |  <a href ="{{ route('students.card',$student) }}">ID card </a>
 </div>
 
 <div class="detail-grid">
